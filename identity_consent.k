@@ -1,6 +1,6 @@
 namespace identity_consent;
 import std;
-import .internal.core;
+import .internal.identity_consent_core;
 
 struct ConsentLedger {
     granted_mask:   i64  = 0,
@@ -35,7 +35,7 @@ fn save_consent(
     now_sec:    i64,
     ttl_sec:    i64,
 ) -> ConsentResult {
-    if !core::valid_mask(scope_mask) || policy_ver < 1 || ttl_sec <= 0 || now_sec < 0 {
+    if !identity_consent_core::valid_mask(scope_mask) || policy_ver < 1 || ttl_sec <= 0 || now_sec < 0 {
         return ConsentResult { ok: false, rc: 1, granted_mask: rec.granted_mask, .. };
     }
     rec.granted_mask = scope_mask;
@@ -51,7 +51,7 @@ fn check_consent(
     required_ver: i64,
     now_sec:      i64,
 ) -> ConsentResult {
-    if !core::valid_mask(want_mask) || required_ver < 1 {
+    if !identity_consent_core::valid_mask(want_mask) || required_ver < 1 {
         return ConsentResult { ok: false, rc: 1, granted_mask: rec.granted_mask, .. };
     }
     if rec.revoked || now_sec >= rec.expires_at {

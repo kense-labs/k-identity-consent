@@ -1,6 +1,6 @@
 # k-identity-consent
 
-K0499 · 用户授权记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0499 · 用户授权记录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 OAuth/隐私用户授权记录管理：范围位掩码保存、策略版本升级重授校验、到期与撤销状态管理。
 
@@ -11,7 +11,7 @@ OAuth/隐私用户授权记录管理：范围位掩码保存、策略版本升�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_consent;`：
 
 ```sh
-k add kense-labs/k-identity-consent --version "^0.1.0"
+k add kense-labs/k-identity-consent --version "^0.1.1"
 k lock
 k audit
 ```

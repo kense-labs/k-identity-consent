@@ -22,5 +22,15 @@ fn main() {
     // 03: re-save upgrades policy version cleanly
     let s2 = identity_consent::save_consent(rec, 15, 3, 400, 300);
     assert(s2.ok && identity_consent::check_consent(rec, 8, 3, 500).ok);
+    // diagnostic coverage
+    assert(identity_consent::consent_diagnostic(0) == "ok");
+    assert(identity_consent::consent_diagnostic(1) == "invalid_scope_or_policy_version");
+    assert(identity_consent::consent_diagnostic(2) == "consent_revoked_or_expired");
+    assert(identity_consent::consent_diagnostic(3) == "consent_reprompt_required");
+    assert(identity_consent::consent_diagnostic(99) == "unknown_consent_error");
+    assert(identity_consent::consent_diagnostic(-1) == "unknown_consent_error");
+    // edge coverage
+    let e5 = identity_consent::check_consent(rec, 0, 2, 200);
+    assert(!e5.ok && e5.rc == 1);
     print("E2E OK");
 }

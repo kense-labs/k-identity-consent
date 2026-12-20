@@ -1,0 +1,8 @@
+{
+  "scope": "OAuth/隐私用户授权记录管理：范围位掩码保存、策略版本升级重授校验、到期与撤销状态管理。",
+  "domain": "请求授权范围子集、策略版本升级、撤销标志及过期时刻组合。",
+  "mutant": [
+    "rec.policy_version < required_ver",
+    "rec.policy_version <= required_ver"
+  ]
+}

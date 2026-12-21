@@ -16,11 +16,11 @@ struct ConsentResult {
     needs_reprompt: bool = false,
 }
 
-fn new_ledger() -> ConsentLedger {
+inline fn new_ledger() -> ConsentLedger {
     return ConsentLedger { .. };
 }
 
-fn consent_diagnostic(rc: i64) -> const u8[:] {
+inline fn consent_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_scope_or_policy_version"; }
     if rc == 2 { return "consent_revoked_or_expired"; }
@@ -28,7 +28,7 @@ fn consent_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_consent_error";
 }
 
-fn save_consent(
+inline fn save_consent(
     rec:        ConsentLedger&,
     scope_mask: i64,
     policy_ver: i64,
@@ -45,7 +45,7 @@ fn save_consent(
     return ConsentResult { ok: true, rc: 0, granted_mask: rec.granted_mask, needs_reprompt: false };
 }
 
-fn check_consent(
+inline fn check_consent(
     rec:          ConsentLedger,
     want_mask:    i64,
     required_ver: i64,
